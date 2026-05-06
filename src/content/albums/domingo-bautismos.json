@@ -1,0 +1,14 @@
+{
+  "id": "baptism-sunday",
+  "title": "[PLACEHOLDER] Domingo de bautismos",
+  "date": "2026-04-12",
+  "description": "[PLACEHOLDER] Cuatro hermanos sellaron su decisión en bautismo este domingo.",
+  "coverPhoto": "01.svg",
+  "photos": [
+    { "file": "01.svg", "alt": "[PLACEHOLDER] Foto general del servicio de bautismos" },
+    { "file": "02.svg", "alt": "[PLACEHOLDER] Foto del primer bautismo" },
+    { "file": "03.svg", "alt": "[PLACEHOLDER] Foto del segundo bautismo" },
+    { "file": "04.svg", "alt": "[PLACEHOLDER] Foto de la celebración con la familia" }
+  ],
+  "order": 1
+}

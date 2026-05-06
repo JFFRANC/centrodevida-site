@@ -1,0 +1,20 @@
+---
+export interface Props {
+  initial: string
+  title: string
+  description: string
+}
+
+const { initial, title, description } = Astro.props
+---
+
+<article class="rounded-lg bg-surface border border-warmth-100 p-6 text-center">
+  <span
+    class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-warmth-100 font-serif text-2xl text-wood-800"
+    aria-hidden="true"
+  >
+    {initial}
+  </span>
+  <h3 class="mt-4 font-serif text-xl text-wood-900">{title}</h3>
+  <p class="mt-2 text-sm text-wood-700">{description}</p>
+</article>

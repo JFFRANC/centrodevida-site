@@ -1,0 +1,40 @@
+---
+import PageLayout from '@/layouts/PageLayout.astro'
+import LeadPastorBlock from '@/components/pastors/LeadPastorBlock.astro'
+import LeaderCard from '@/components/pastors/LeaderCard.astro'
+import { getOtherLeaders, getSiteInfo } from '@/lib/content'
+
+const site = getSiteInfo()
+const team = await getOtherLeaders('en')
+---
+
+<PageLayout
+  title={`Our pastors — ${site.churchName}`}
+  description="Meet the lead pastor and the leadership team at Centro de Vida in Brenham, Texas. Approachable, human, and available to walk with you whenever you need."
+  locale="en"
+  path="/en/pastors"
+>
+  <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 pt-12 pb-4">
+    <h1 class="font-serif text-4xl sm:text-5xl text-wood-900">Our pastors</h1>
+    <p class="mt-3 text-lg text-wood-700">
+      The people who serve the Centro de Vida family.
+    </p>
+  </div>
+
+  <LeadPastorBlock locale="en" />
+
+  {team.length > 0 && (
+    <section class="bg-warmth-50 py-16">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <h2 class="font-serif text-3xl text-wood-900 text-center">Leadership team</h2>
+        <ul class="mt-10 grid gap-6 grid-cols-2 sm:grid-cols-3 lg:grid-cols-4">
+          {team.map((entry) => (
+            <li>
+              <LeaderCard entry={entry} />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+</PageLayout>

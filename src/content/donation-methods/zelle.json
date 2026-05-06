@@ -1,0 +1,10 @@
+{
+  "id": "zelle",
+  "kind": "handle",
+  "name": "[PLACEHOLDER] Zelle",
+  "iconKey": "zelle",
+  "handle": "[PLACEHOLDER] donations@example.invalid",
+  "instructionsKey": "donations.handle.zelle",
+  "acceptedCategories": ["tithe", "general"],
+  "order": 2
+}

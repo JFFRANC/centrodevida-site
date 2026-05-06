@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Self-hosted fonts (constitution Principle III: no third-party font CDNs). */
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/Inter-Variable.woff2') format('woff2-variations');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Fraunces';
+  src: url('/fonts/Fraunces-Variable.woff2') format('woff2-variations');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* CSS custom properties for things Tailwind doesn't cover well. */
+:root {
+  --focus-ring: 0 0 0 3px theme('colors.accent.DEFAULT' / 50%);
+  --church-content-max: 65ch;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-surface text-ink font-sans antialiased;
+    font-size: 16px; /* Constitution Principle I — 16px floor on mobile */
+    line-height: 1.6;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif text-wood-800;
+    line-height: 1.2;
+  }
+  /* Focus visible on every interactive element (Principle II). */
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+    border-radius: theme('borderRadius.DEFAULT');
+  }
+}
+
+@layer components {
+  .skip-to-main {
+    @apply sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50;
+    @apply focus:bg-surface focus:text-ink focus:px-4 focus:py-2 focus:rounded;
+    @apply focus:shadow-lg;
+  }
+}

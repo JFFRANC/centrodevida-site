@@ -1,0 +1,61 @@
+---
+import PageLayout from '@/layouts/PageLayout.astro'
+import EventList from '@/components/events/EventList.astro'
+import RecurringEvents from '@/components/events/RecurringEvents.astro'
+import { getRecurringEvents, getSiteInfo, getUpcomingEvents } from '@/lib/content'
+import { buildJsonLd } from '@/lib/seo'
+
+const site = getSiteInfo()
+const upcoming = await getUpcomingEvents('es')
+const recurring = await getRecurringEvents('es')
+const siteUrl = Astro.site?.toString() ?? 'http://localhost:4321'
+
+// One JSON-LD Event block per non-recurring upcoming event (FR-033).
+const eventJsonLd = upcoming
+  .filter((e) => !e.data.recurring)
+  .map((e) =>
+    buildJsonLd({
+      type: 'Event',
+      data: {
+        name: e.data.title,
+        startDate: e.data.startsAt.toISOString(),
+        ...(e.data.endsAt ? { endDate: e.data.endsAt.toISOString() } : {}),
+        location: {
+          name: e.data.location,
+          address: [
+            ...site.address.streetLines,
+            `${site.address.city}, ${site.address.region} ${site.address.postalCode}`,
+          ].join(', '),
+        },
+        description: e.data.shortDescription,
+        url: `${siteUrl.replace(/\/$/, '')}/es/eventos`,
+      },
+    }),
+  )
+---
+
+<PageLayout
+  title={`Eventos — ${site.churchName}`}
+  description="Calendario de eventos de Centro de Vida en Brenham, Texas. Servicios especiales, retiros, conferencias y actividades anuales — encuentra cuándo y dónde."
+  locale="es"
+  path="/es/eventos"
+>
+  {eventJsonLd.map((ld) => (
+    <script is:inline type="application/ld+json" slot="json-ld" set:html={JSON.stringify(ld)}></script>
+  ))}
+
+  <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 pt-12 pb-4">
+    <h1 class="font-serif text-4xl sm:text-5xl text-wood-900">Eventos</h1>
+    <p class="mt-3 text-lg text-wood-700">
+      Lo que viene en la familia de Centro de Vida.
+    </p>
+  </div>
+
+  <section class="py-8">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <EventList events={upcoming.filter((e) => !e.data.recurring)} locale="es" />
+    </div>
+  </section>
+
+  <RecurringEvents events={recurring} locale="es" />
+</PageLayout>

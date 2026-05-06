@@ -1,0 +1,50 @@
+---
+import PageLayout from '@/layouts/PageLayout.astro'
+import HistoryTimeline from '@/components/about/HistoryTimeline.astro'
+import MissionVision from '@/components/about/MissionVision.astro'
+import ValueCard from '@/components/about/ValueCard.astro'
+import FaithStatementAccordion from '@/components/about/FaithStatementAccordion.astro'
+import { getSiteInfo } from '@/lib/content'
+
+const site = getSiteInfo()
+
+// PLACEHOLDER: 3–7 core values — the client will confirm the final list.
+const values = [
+  { title: 'Christ-centered', desc: 'Every decision, ministry, and conversation starts with Jesus — not with our preference.' },
+  { title: 'Open family', desc: "There are no outer rings; whoever walks in is family from the first Sunday." },
+  { title: 'Hands-on service', desc: 'We serve Brenham with our hands, not only words — starting with our neighbors.' },
+  { title: 'Glad generosity', desc: 'We give because we have received. Without pressure, with joy.' },
+]
+---
+
+<PageLayout
+  title={`About — ${site.churchName}`}
+  description="Learn the story, mission, vision, and values of Centro de Vida in Brenham, Texas. A christian church that wants to be an open family for your neighborhood."
+  locale="en"
+  path="/en/about"
+>
+  <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 pt-12 pb-4">
+    <h1 class="font-serif text-4xl sm:text-5xl text-wood-900">About us</h1>
+    <p class="mt-3 text-lg text-wood-700">
+      Who we are, what drives us, and what we believe.
+    </p>
+  </div>
+
+  <HistoryTimeline locale="en" />
+  <MissionVision locale="en" />
+
+  <section class="py-16">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <h2 class="font-serif text-3xl text-wood-900 text-center">Our values</h2>
+      <ul class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {values.map((v) => (
+          <li>
+            <ValueCard initial={v.title.charAt(0)} title={v.title} description={v.desc} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <FaithStatementAccordion locale="en" />
+</PageLayout>

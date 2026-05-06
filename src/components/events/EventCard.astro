@@ -1,0 +1,53 @@
+---
+import type { CollectionEntry } from 'astro:content'
+import type { Locale } from '@/lib/i18n'
+
+export interface Props {
+  entry: CollectionEntry<'events'>
+  locale: Locale
+}
+
+const { entry, locale } = Astro.props
+const e = entry.data
+
+const dateTimeFmt = new Intl.DateTimeFormat(locale === 'es' ? 'es-US' : 'en-US', {
+  weekday: 'short',
+  month: 'short',
+  day: 'numeric',
+  hour: 'numeric',
+  minute: '2-digit',
+})
+
+const registerLabel = locale === 'es' ? 'Registrarme' : 'Register'
+---
+
+<article class="rounded-lg overflow-hidden bg-surface border border-warmth-100 shadow-sm flex flex-col">
+  {e.imageUrl ? (
+    <img
+      src={e.imageUrl}
+      alt={e.imageAlt ?? ''}
+      loading="lazy"
+      class="w-full aspect-[16/9] object-cover"
+    />
+  ) : (
+    <div class="aspect-[16/9] bg-gradient-to-br from-warmth-100 to-wood-200" aria-hidden="true"></div>
+  )}
+  <div class="p-5 flex-1 flex flex-col">
+    <p class="text-xs font-medium uppercase tracking-wider text-accent">
+      <time datetime={e.startsAt.toISOString()}>{dateTimeFmt.format(e.startsAt)}</time>
+    </p>
+    <h3 class="mt-2 font-serif text-xl text-wood-900">{e.title}</h3>
+    <p class="mt-1 text-sm text-wood-600">{e.location}</p>
+    <p class="mt-3 text-sm text-wood-700 flex-1">{e.shortDescription}</p>
+    {e.registrationUrl && (
+      <a
+        href={e.registrationUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-4 inline-flex w-fit items-center justify-center min-h-touch rounded-md bg-accent px-4 py-2 text-sm font-medium text-white hover:bg-accent-hover"
+      >
+        {registerLabel} →
+      </a>
+    )}
+  </div>
+</article>

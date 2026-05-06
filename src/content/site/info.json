@@ -1,0 +1,25 @@
+{
+  "churchName": "[PLACEHOLDER] Centro de Vida",
+  "tagline": {
+    "en": "[PLACEHOLDER] A welcoming family in Brenham, Texas",
+    "es": "[PLACEHOLDER] Una familia que da la bienvenida en Brenham, Texas"
+  },
+  "address": {
+    "streetLines": ["[PLACEHOLDER] 123 Main Street"],
+    "city": "Brenham",
+    "region": "TX",
+    "postalCode": "77833",
+    "country": "US"
+  },
+  "geo": {
+    "latitude": 30.1668,
+    "longitude": -96.3977
+  },
+  "phone": "[PLACEHOLDER] (979) 555-0100",
+  "email": "info@example.invalid",
+  "officeHours": {
+    "en": "[PLACEHOLDER] Tue–Fri, 9:00 AM – 4:00 PM",
+    "es": "[PLACEHOLDER] Mar–Vie, 9:00 AM – 4:00 PM"
+  },
+  "socialLinks": []
+}

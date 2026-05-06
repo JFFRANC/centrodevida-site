@@ -1,0 +1,35 @@
+---
+import PageLayout from '@/layouts/PageLayout.astro'
+import MinistrySection from '@/components/ministries/MinistrySection.astro'
+import { getActiveMinistries, getSiteInfo } from '@/lib/content'
+
+const site = getSiteInfo()
+const ministries = await getActiveMinistries('en')
+---
+
+<PageLayout
+  title={`Ministries — ${site.churchName}`}
+  description="Meet the active ministries at Centro de Vida in Brenham, Texas — kids, youth, women, men, and more. Find where to serve and grow alongside others."
+  locale="en"
+  path="/en/ministries"
+>
+  <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 pt-12 pb-4">
+    <h1 class="font-serif text-4xl sm:text-5xl text-wood-900">Ministries</h1>
+    <p class="mt-3 text-lg text-wood-700">
+      Places to grow, serve, and become part of the family.
+    </p>
+  </div>
+
+  <section class="py-8">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 grid gap-8">
+      {ministries.length === 0 ? (
+        <p class="text-wood-700">
+          {/* PLACEHOLDER: no active ministries in src/content/ministries/en/ */}
+          Active ministries will appear here soon.
+        </p>
+      ) : (
+        ministries.map((m) => <MinistrySection entry={m} locale="en" />)
+      )}
+    </div>
+  </section>
+</PageLayout>

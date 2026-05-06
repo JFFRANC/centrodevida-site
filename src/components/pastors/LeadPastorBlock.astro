@@ -1,0 +1,46 @@
+---
+import { render } from 'astro:content'
+import { getLeadPastor } from '@/lib/content'
+import type { Locale } from '@/lib/i18n'
+
+export interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const lead = await getLeadPastor(locale)
+const Bio = lead ? (await render(lead)).Content : null
+---
+
+{lead ? (
+  <section class="py-12">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 grid gap-10 md:grid-cols-[2fr_3fr] items-start">
+      <img
+        src={lead.data.photoUrl}
+        alt={lead.data.photoAlt}
+        loading="eager"
+        class="w-full rounded-lg shadow-md object-cover aspect-[3/4]"
+      />
+      <div>
+        <p class="text-xs font-medium uppercase tracking-wider text-accent">{lead.data.role}</p>
+        <h2 class="mt-2 font-serif text-3xl sm:text-4xl text-wood-900">{lead.data.fullName}</h2>
+        {lead.data.personalVerse && (
+          <blockquote class="mt-4 border-l-4 border-warmth-300 pl-4 italic text-wood-700">
+            "{lead.data.personalVerse}"
+            <footer class="mt-1 text-sm not-italic text-wood-600">
+              — {lead.data.personalVerseReference}
+            </footer>
+          </blockquote>
+        )}
+        <div class="prose mt-6 max-w-none text-wood-800">
+          {Bio ? <Bio /> : <p>{/* PLACEHOLDER: lead pastor markdown body missing */}</p>}
+        </div>
+      </div>
+    </div>
+  </section>
+) : (
+  <p class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-12 text-wood-700">
+    {/* PLACEHOLDER: ningún líder marcado isLeadPastor: true en src/content/leaders/<lang>/ */}
+    {locale === 'es' ? 'Próximamente publicaremos la información del pastor principal.' : 'Lead pastor information will appear here soon.'}
+  </p>
+)}

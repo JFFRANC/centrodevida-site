@@ -1,0 +1,57 @@
+---
+import { render } from 'astro:content'
+import type { CollectionEntry } from 'astro:content'
+import { routeMap, type Locale } from '@/lib/i18n'
+
+export interface Props {
+  entry: CollectionEntry<'ministries'>
+  locale: Locale
+}
+
+const { entry, locale } = Astro.props
+const m = entry.data
+const Body = (await render(entry)).Content
+
+const joinLabel = locale === 'es' ? 'Quiero unirme' : 'I want to join'
+const leaderLabel = locale === 'es' ? 'Líder' : 'Leader'
+const scheduleLabel = locale === 'es' ? 'Horario' : 'Schedule'
+
+const joinHref = `${routeMap[locale].contact}?ministry=${encodeURIComponent(m.contactPrefillKey)}`
+---
+
+<article class="rounded-lg overflow-hidden bg-surface border border-warmth-100 shadow-sm grid md:grid-cols-[2fr_3fr]">
+  {m.imageUrl ? (
+    <img
+      src={m.imageUrl}
+      alt={m.imageAlt ?? ''}
+      loading="lazy"
+      class="w-full aspect-video md:aspect-auto md:h-full object-cover"
+    />
+  ) : (
+    <div class="bg-gradient-to-br from-warmth-100 to-wood-200 aspect-video md:aspect-auto md:min-h-[200px] flex items-center justify-center" aria-hidden="true">
+      <span class="font-serif text-5xl text-wood-700">{m.name.charAt(0)}</span>
+    </div>
+  )}
+  <div class="p-6 flex flex-col">
+    <h2 class="font-serif text-2xl text-wood-900">{m.name}</h2>
+    <div class="prose mt-3 max-w-none text-wood-800">
+      <Body />
+    </div>
+    <dl class="mt-4 grid grid-cols-2 gap-4 text-sm">
+      <div>
+        <dt class="font-medium text-wood-700">{leaderLabel}</dt>
+        <dd class="text-wood-900">{m.leaderName}</dd>
+      </div>
+      <div>
+        <dt class="font-medium text-wood-700">{scheduleLabel}</dt>
+        <dd class="text-wood-900">{m.meetingSchedule}</dd>
+      </div>
+    </dl>
+    <a
+      href={joinHref}
+      class="mt-6 inline-flex w-fit items-center justify-center min-h-touch rounded-md bg-accent px-5 py-2 text-sm font-medium text-white hover:bg-accent-hover transition-colors"
+    >
+      {joinLabel} →
+    </a>
+  </div>
+</article>

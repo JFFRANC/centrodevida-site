@@ -1,0 +1,27 @@
+---
+import type { Locale } from '@/lib/i18n'
+
+export interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+
+// PLACEHOLDER: replace with the church's anchor verse once chosen.
+const verse =
+  locale === 'es'
+    ? '"Yo soy la vid, vosotros los pámpanos; el que permanece en mí, y yo en él, éste lleva mucho fruto."'
+    : '"I am the vine, you are the branches. Whoever abides in me and I in him, he it is that bears much fruit."'
+const ref = locale === 'es' ? 'Juan 15:5' : 'John 15:5'
+---
+
+<section class="bg-wood-800 text-surface py-20">
+  <blockquote class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 text-center">
+    <p class="font-serif text-2xl sm:text-3xl md:text-4xl leading-relaxed italic text-warmth-50">
+      {verse}
+    </p>
+    <footer class="mt-6 text-warmth-200 text-sm uppercase tracking-wider">
+      <cite class="not-italic">{ref}</cite>
+    </footer>
+  </blockquote>
+</section>

@@ -1,0 +1,78 @@
+---
+import { t, type Locale } from '@/lib/i18n'
+
+export interface Props {
+  /** Iframe src URL to load on activation. */
+  src: string
+  /** Static thumbnail / placeholder image URL. */
+  thumbnail?: string
+  /** Alt text for the thumbnail (or a description of the embed when no thumbnail). */
+  alt: string
+  /** Embed kind — drives the load-button label and aspect ratio. */
+  kind: 'youtube' | 'soundcloud' | 'spotify' | 'map' | 'other'
+  /** Locale for the load-button label. */
+  locale: Locale
+  /** Aspect ratio class, e.g. "aspect-video" / "aspect-[4/3]". */
+  aspect?: string
+  /** Iframe title for accessibility. */
+  title: string
+}
+
+const { src, thumbnail, alt, kind, locale, aspect = 'aspect-video', title } = Astro.props
+
+const labelKey = (() => {
+  switch (kind) {
+    case 'map':
+      return 'embed.load.map'
+    case 'soundcloud':
+      return 'embed.load.audio'
+    default:
+      return 'embed.load.video'
+  }
+})()
+const label = t(locale, labelKey as 'embed.load.video' | 'embed.load.audio' | 'embed.load.map')
+const id = `lazyembed-${Math.random().toString(36).slice(2, 8)}`
+---
+
+<div class:list={['relative w-full overflow-hidden rounded-lg bg-warmth-100', aspect]}>
+  <button
+    type="button"
+    class="lazyembed-trigger absolute inset-0 group flex items-center justify-center bg-cover bg-center"
+    style={thumbnail ? `background-image: url('${thumbnail}');` : undefined}
+    data-target={id}
+    data-src={src}
+    data-title={title}
+    aria-label={`${label} — ${title}`}
+  >
+    <span class="sr-only">{alt}</span>
+    <span class="inline-flex items-center justify-center min-h-touch min-w-touch rounded-full bg-wood-900/80 text-white px-5 py-3 text-sm font-medium group-hover:bg-wood-900">
+      {label}
+    </span>
+  </button>
+  <div id={id} class="hidden absolute inset-0"></div>
+</div>
+
+<script>
+  // Progressive enhancement: when JS runs, swap the placeholder for an iframe on click.
+  // Without JS, the button is still focusable and the embed remains unloaded — users can
+  // open the source URL via the surrounding page's fallback link.
+  document.querySelectorAll<HTMLButtonElement>('.lazyembed-trigger').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.dataset.target!
+      const src = btn.dataset.src!
+      const title = btn.dataset.title!
+      const target = document.getElementById(targetId)
+      if (!target) return
+      const iframe = document.createElement('iframe')
+      iframe.src = src
+      iframe.title = title
+      iframe.loading = 'lazy'
+      iframe.referrerPolicy = 'no-referrer-when-downgrade'
+      iframe.allow = 'autoplay; fullscreen; picture-in-picture; clipboard-write'
+      iframe.className = 'absolute inset-0 w-full h-full border-0'
+      target.appendChild(iframe)
+      target.classList.remove('hidden')
+      btn.classList.add('hidden')
+    })
+  })
+</script>

@@ -1,0 +1,43 @@
+{
+  "ci": {
+    "collect": {
+      "staticDistDir": "./dist",
+      "url": [
+        "http://localhost/es/",
+        "http://localhost/es/nosotros/",
+        "http://localhost/es/pastores/",
+        "http://localhost/es/servicios/",
+        "http://localhost/es/sermones/",
+        "http://localhost/es/ministerios/",
+        "http://localhost/es/eventos/",
+        "http://localhost/es/galeria/",
+        "http://localhost/es/donaciones/",
+        "http://localhost/es/contacto/",
+        "http://localhost/en/",
+        "http://localhost/en/about/",
+        "http://localhost/en/pastors/",
+        "http://localhost/en/services/",
+        "http://localhost/en/sermons/",
+        "http://localhost/en/ministries/",
+        "http://localhost/en/events/",
+        "http://localhost/en/gallery/",
+        "http://localhost/en/giving/",
+        "http://localhost/en/contact/"
+      ],
+      "settings": {
+        "preset": "desktop"
+      }
+    },
+    "assert": {
+      "assertions": {
+        "categories:performance": ["error", { "minScore": 0.9 }],
+        "categories:accessibility": ["error", { "minScore": 0.95 }],
+        "categories:best-practices": ["warn", { "minScore": 0.9 }],
+        "categories:seo": ["warn", { "minScore": 0.9 }]
+      }
+    },
+    "upload": {
+      "target": "temporary-public-storage"
+    }
+  }
+}

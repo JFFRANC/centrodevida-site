@@ -1,0 +1,31 @@
+---
+import { t, type Locale } from '@/lib/i18n'
+import type { UIKey } from '@/i18n/ui'
+
+export interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+
+const categories = [
+  { key: 'tithe', uiKey: 'donations.category.tithe' as UIKey, desc: { es: 'El 10 % bíblico que sostiene la operación de la iglesia.', en: 'The biblical 10% that sustains the church operations.' } },
+  { key: 'general', uiKey: 'donations.category.general' as UIKey, desc: { es: 'Ofrenda libre destinada al uso general de la congregación.', en: 'Free-will offering toward the general work of the congregation.' } },
+  { key: 'missions', uiKey: 'donations.category.missions' as UIKey, desc: { es: 'Apoyo directo a misioneros y proyectos misioneros.', en: 'Direct support of missionaries and missions projects.' } },
+  { key: 'special', uiKey: 'donations.category.special' as UIKey, desc: { es: 'Proyectos puntuales (construcción, retiros, ayuda, etc.).', en: 'One-off projects (building, retreats, benevolence, etc.).' } },
+] as const
+---
+
+<section class="rounded-lg bg-warmth-50 border border-warmth-100 p-6">
+  <h2 class="font-serif text-2xl text-wood-900">
+    {locale === 'es' ? 'Categorías de ofrenda' : 'Giving categories'}
+  </h2>
+  <dl class="mt-4 grid gap-4 sm:grid-cols-2">
+    {categories.map((c) => (
+      <div>
+        <dt class="font-medium text-wood-900">{t(locale, c.uiKey)}</dt>
+        <dd class="mt-1 text-sm text-wood-700">{c.desc[locale]}</dd>
+      </div>
+    ))}
+  </dl>
+</section>

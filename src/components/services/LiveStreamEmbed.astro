@@ -1,0 +1,45 @@
+---
+import LazyEmbed from '@/components/global/LazyEmbed.astro'
+import { getSiteInfo } from '@/lib/content'
+import type { Locale } from '@/lib/i18n'
+
+export interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const site = getSiteInfo()
+
+const heading = locale === 'es' ? 'Transmisión en vivo' : 'Live stream'
+const fallback =
+  locale === 'es'
+    ? 'Próximamente compartiremos aquí el enlace de la transmisión en vivo de los servicios.'
+    : 'The live-stream link for our services will appear here soon.'
+const embedTitle =
+  locale === 'es'
+    ? 'Transmisión en vivo del servicio dominical'
+    : 'Live stream of the Sunday service'
+---
+
+<section class="bg-warmth-50 py-12">
+  <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+    <h2 class="font-serif text-2xl text-wood-900">{heading}</h2>
+
+    {site.liveStreamUrl ? (
+      <div class="mt-6">
+        <LazyEmbed
+          src={site.liveStreamUrl}
+          alt={embedTitle}
+          kind="youtube"
+          locale={locale}
+          title={embedTitle}
+        />
+      </div>
+    ) : (
+      <p class="mt-4 text-wood-700">
+        {/* PLACEHOLDER: liveStreamUrl missing in src/content/site/info.json */}
+        {fallback}
+      </p>
+    )}
+  </div>
+</section>

@@ -1,0 +1,10 @@
+{
+  "id": "wednesday-prayer",
+  "dayOfWeek": "wednesday",
+  "startTime": "19:00",
+  "endTime": "20:30",
+  "name": "[PLACEHOLDER] Prayer Meeting",
+  "language": "bilingual",
+  "description": "[PLACEHOLDER] Weekly prayer and fellowship gathering.",
+  "order": 2
+}

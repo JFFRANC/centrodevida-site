@@ -1,0 +1,10 @@
+{
+  "id": "sunday-main",
+  "dayOfWeek": "sunday",
+  "startTime": "10:30",
+  "endTime": "12:00",
+  "name": "[PLACEHOLDER] Sunday Worship",
+  "language": "es",
+  "description": "[PLACEHOLDER] Main weekly worship and teaching gathering.",
+  "order": 1
+}

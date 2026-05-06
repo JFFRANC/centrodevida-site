@@ -1,0 +1,23 @@
+---
+import type { CollectionEntry } from 'astro:content'
+
+export interface Props {
+  entry: CollectionEntry<'leaders'>
+}
+
+const { entry } = Astro.props
+const l = entry.data
+---
+
+<article class="rounded-lg overflow-hidden bg-surface border border-warmth-100 text-center">
+  <img
+    src={l.photoUrl}
+    alt={l.photoAlt}
+    loading="lazy"
+    class="w-full aspect-square object-cover"
+  />
+  <div class="p-4">
+    <h3 class="font-serif text-lg text-wood-900">{l.fullName}</h3>
+    <p class="mt-1 text-sm text-wood-700">{l.role}</p>
+  </div>
+</article>

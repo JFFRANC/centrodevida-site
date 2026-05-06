@@ -1,0 +1,30 @@
+---
+import { render } from 'astro:content'
+import { getPageBlock } from '@/lib/content'
+import type { Locale } from '@/lib/i18n'
+
+export interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const block = await getPageBlock(locale, 'services.what-to-expect')
+const Content = block ? (await render(block)).Content : null
+const heading =
+  block?.data.title ??
+  (locale === 'es' ? 'Qué esperar como visitante nuevo' : 'What to expect as a new visitor')
+---
+
+<section class="py-12">
+  <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+    <h2 class="font-serif text-3xl text-wood-900">{heading}</h2>
+
+    <div class="prose mt-6 max-w-none text-wood-800">
+      {Content ? (
+        <Content />
+      ) : (
+        <p>{/* PLACEHOLDER: services.what-to-expect page-block missing */}</p>
+      )}
+    </div>
+  </div>
+</section>

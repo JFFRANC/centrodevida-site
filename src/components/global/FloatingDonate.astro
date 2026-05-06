@@ -1,0 +1,25 @@
+---
+import { routeMap, t, type Locale } from '@/lib/i18n'
+import { getRouteKeyForPath } from '@/i18n/routes'
+
+export interface Props {
+  locale: Locale
+  path: string
+}
+
+const { locale, path } = Astro.props
+const onGivingPage = getRouteKeyForPath(path, locale) === 'giving'
+---
+
+{!onGivingPage && (
+  <a
+    href={routeMap[locale].giving}
+    class="fixed bottom-4 right-4 z-30 inline-flex items-center justify-center min-h-touch min-w-touch rounded-full bg-accent text-white shadow-lg hover:bg-accent-hover sm:hidden"
+    aria-label={t(locale, 'floatingDonate.label')}
+    style="width: 56px; height: 56px;"
+  >
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+      <path d="M12 21s-7-4.5-7-11a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 6.5-7 11-7 11z" />
+    </svg>
+  </a>
+)}

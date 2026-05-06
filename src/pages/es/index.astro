@@ -1,0 +1,50 @@
+---
+import PageLayout from '@/layouts/PageLayout.astro'
+import HeroBanner from '@/components/home/HeroBanner.astro'
+import WelcomeBlock from '@/components/home/WelcomeBlock.astro'
+import UpcomingEventsStrip from '@/components/home/UpcomingEventsStrip.astro'
+import ServiceTimesCard from '@/components/home/ServiceTimesCard.astro'
+import FeaturedVerse from '@/components/home/FeaturedVerse.astro'
+import MinistriesSummary from '@/components/home/MinistriesSummary.astro'
+import FinalCTA from '@/components/home/FinalCTA.astro'
+import { buildJsonLd } from '@/lib/seo'
+import { getSiteInfo } from '@/lib/content'
+
+const site = getSiteInfo()
+const siteUrl = Astro.site?.toString() ?? 'http://localhost:4321'
+const churchJsonLd = buildJsonLd({
+  type: 'Church',
+  data: {
+    name: site.churchName,
+    url: siteUrl,
+    telephone: site.phone,
+    email: site.email,
+    address: {
+      streetAddress: site.address.streetLines.join(', '),
+      addressLocality: site.address.city,
+      addressRegion: site.address.region,
+      postalCode: site.address.postalCode,
+      addressCountry: site.address.country,
+    },
+    ...(site.geo ? { geo: site.geo } : {}),
+    ...(site.socialLinks.length ? { sameAs: site.socialLinks.map((s) => s.url) } : {}),
+  },
+})
+---
+
+<PageLayout
+  title={`${site.churchName} — Inicio`}
+  description="Iglesia cristiana en Brenham, Texas. Bienvenido — encuentra los horarios de servicios, eventos próximos y ministerios. Te esperamos este domingo."
+  locale="es"
+  path="/es"
+>
+  <script is:inline type="application/ld+json" slot="json-ld" set:html={JSON.stringify(churchJsonLd)}></script>
+
+  <HeroBanner locale="es" />
+  <WelcomeBlock locale="es" />
+  <UpcomingEventsStrip locale="es" />
+  <ServiceTimesCard locale="es" />
+  <FeaturedVerse locale="es" />
+  <MinistriesSummary locale="es" />
+  <FinalCTA locale="es" />
+</PageLayout>

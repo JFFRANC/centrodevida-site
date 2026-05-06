@@ -1,0 +1,65 @@
+---
+import { getUpcomingEvents } from '@/lib/content'
+import { routeMap, t, type Locale } from '@/lib/i18n'
+
+export interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const events = await getUpcomingEvents(locale, 3)
+const dateFmt = new Intl.DateTimeFormat(locale === 'es' ? 'es-US' : 'en-US', {
+  weekday: 'short',
+  month: 'short',
+  day: 'numeric',
+})
+---
+
+<section class="py-16">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <div class="flex items-end justify-between gap-4">
+      <h2 class="font-serif text-3xl sm:text-4xl text-wood-900">
+        {t(locale, 'nav.events')}
+      </h2>
+      <a
+        href={routeMap[locale].events}
+        class="text-sm font-medium text-accent hover:text-accent-hover hover:underline"
+      >
+        {locale === 'es' ? 'Ver todos →' : 'See all →'}
+      </a>
+    </div>
+    {events.length === 0 ? (
+      <p class="mt-6 text-wood-700">{t(locale, 'empty.events')}</p>
+    ) : (
+      <ul class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {events.map((e) => (
+          <li class="rounded-lg overflow-hidden bg-surface border border-warmth-100 shadow-sm flex flex-col">
+            <div class="aspect-video bg-warmth-100">
+              {e.data.imageUrl ? (
+                <img
+                  src={e.data.imageUrl}
+                  alt={e.data.imageAlt ?? ''}
+                  loading="lazy"
+                  class="w-full h-full object-cover"
+                />
+              ) : (
+                <div class="w-full h-full bg-warmth-200" aria-hidden="true"></div>
+              )}
+            </div>
+            <div class="p-5 flex-1 flex flex-col">
+              <p class="text-sm text-wood-600">
+                <time datetime={e.data.startsAt.toISOString()}>
+                  {dateFmt.format(e.data.startsAt)}
+                </time>
+                {' · '}
+                <span>{e.data.location}</span>
+              </p>
+              <h3 class="mt-2 font-serif text-xl text-wood-900">{e.data.title}</h3>
+              <p class="mt-2 text-wood-700 text-sm flex-1">{e.data.shortDescription}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+</section>

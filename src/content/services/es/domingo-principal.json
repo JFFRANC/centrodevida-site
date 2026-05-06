@@ -1,0 +1,10 @@
+{
+  "id": "sunday-main",
+  "dayOfWeek": "sunday",
+  "startTime": "10:30",
+  "endTime": "12:00",
+  "name": "[PLACEHOLDER] Servicio dominical",
+  "language": "es",
+  "description": "[PLACEHOLDER] Reunión principal de adoración y enseñanza.",
+  "order": 1
+}

@@ -1,0 +1,105 @@
+---
+import type { CollectionEntry } from 'astro:content'
+import CopyHandleButton from './CopyHandleButton.tsx'
+import { t, type Locale } from '@/lib/i18n'
+import type { UIKey } from '@/i18n/ui'
+
+export interface Props {
+  entry: CollectionEntry<'donation-methods'>
+  locale: Locale
+}
+
+const { entry, locale } = Astro.props
+const m = entry.data
+
+function categoryLabel(c: 'tithe' | 'general' | 'missions' | 'special'): string {
+  return t(locale, `donations.category.${c}` as UIKey)
+}
+
+const allCategories = ['tithe', 'general', 'missions', 'special'] as const
+---
+
+<article class="rounded-lg overflow-hidden bg-surface border border-warmth-100 shadow-sm flex flex-col">
+  <header class="flex items-center gap-3 p-5 border-b border-warmth-100">
+    <span
+      class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-warmth-100 font-serif text-xl text-wood-800"
+      aria-hidden="true"
+    >
+      {m.name.charAt(0)}
+    </span>
+    <h3 class="font-serif text-xl text-wood-900">{m.name}</h3>
+  </header>
+
+  <div class="p-5 flex-1 flex flex-col gap-4">
+    {/* Categories supported by this method (FR-018b). */}
+    <div>
+      <p class="text-xs font-medium uppercase tracking-wider text-wood-700">
+        {locale === 'es' ? 'Categorías aceptadas' : 'Categories accepted'}
+      </p>
+      <ul class="mt-2 flex flex-wrap gap-2">
+        {allCategories.map((c) => {
+          const enabled = m.acceptedCategories.includes(c)
+          return (
+            <li
+              class:list={[
+                'inline-flex items-center px-2 py-1 rounded-md text-xs',
+                enabled
+                  ? 'bg-warmth-100 text-wood-800 font-medium'
+                  : 'bg-warmth-50 text-wood-400 line-through',
+              ]}
+            >
+              {categoryLabel(c)}
+            </li>
+          )
+        })}
+      </ul>
+    </div>
+
+    {m.kind === 'web-flow' ? (
+      <div class="mt-auto space-y-3">
+        <a
+          href={m.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex w-full items-center justify-center min-h-touch rounded-md bg-accent px-4 py-3 text-base font-medium text-white hover:bg-accent-hover transition-colors"
+        >
+          {t(locale, 'donations.webFlow.donate')} →
+        </a>
+        {m.categoryDeepLinks && (
+          <ul class="grid grid-cols-2 gap-2 text-sm">
+            {Object.entries(m.categoryDeepLinks).map(([cat, url]) => (
+              <li>
+                <a
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="block text-center min-h-touch rounded-md bg-warmth-50 text-wood-800 px-3 py-2 hover:bg-warmth-100"
+                >
+                  {categoryLabel(cat as 'tithe' | 'general' | 'missions' | 'special')}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    ) : (
+      <div class="mt-auto space-y-3">
+        <p
+          id={`handle-text-${m.handle.replace(/[^a-zA-Z0-9_-]/g, '-')}`}
+          class="font-mono text-sm bg-warmth-50 border border-warmth-100 rounded-md p-3 break-all select-all"
+        >
+          {m.handle}
+        </p>
+        <p class="text-sm text-wood-700">
+          {t(locale, m.instructionsKey as UIKey)}
+        </p>
+        <CopyHandleButton
+          client:visible
+          handle={m.handle}
+          copyLabel={t(locale, 'donations.handle.copy')}
+          copiedLabel={t(locale, 'donations.handle.copied')}
+        />
+      </div>
+    )}
+  </div>
+</article>

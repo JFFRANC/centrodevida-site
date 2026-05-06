@@ -1,0 +1,37 @@
+---
+import '@/styles/global.css'
+import { buildPageMeta } from '@/lib/seo'
+import { t, type Locale } from '@/lib/i18n'
+
+export interface Props {
+  title: string
+  description: string
+  locale: Locale
+  /** Path of this page on the current locale, e.g. "/es/sermones". */
+  path: string
+  /** Optional OG image (absolute URL). */
+  ogImage?: string
+}
+
+const { title, description, locale, path, ogImage } = Astro.props
+const siteUrl = Astro.site?.toString() ?? 'http://localhost:4321'
+const meta = buildPageMeta({ title, description, locale, path, siteUrl, ogImage })
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {meta.metas.map((m) => <meta {...m} />)}
+    {meta.links.map((l) => <link {...l} />)}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <slot name="json-ld" />
+    <slot name="head" />
+  </head>
+  <body>
+    <a href="#main" class="skip-to-main">{t(locale, 'header.skipToMain')}</a>
+    <slot />
+  </body>
+</html>

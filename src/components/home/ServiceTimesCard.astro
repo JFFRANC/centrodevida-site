@@ -1,0 +1,58 @@
+---
+import { getServicesSorted } from '@/lib/content'
+import { t, type Locale } from '@/lib/i18n'
+
+export interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const services = await getServicesSorted(locale)
+
+type DayKey =
+  | 'sunday' | 'monday' | 'tuesday' | 'wednesday' | 'thursday' | 'friday' | 'saturday'
+type LangKey = 'es' | 'en' | 'bilingual'
+
+const dayLabels: Record<DayKey, Record<Locale, string>> = {
+  sunday: { es: 'Domingo', en: 'Sunday' },
+  monday: { es: 'Lunes', en: 'Monday' },
+  tuesday: { es: 'Martes', en: 'Tuesday' },
+  wednesday: { es: 'Miércoles', en: 'Wednesday' },
+  thursday: { es: 'Jueves', en: 'Thursday' },
+  friday: { es: 'Viernes', en: 'Friday' },
+  saturday: { es: 'Sábado', en: 'Saturday' },
+}
+
+const langLabels: Record<LangKey, Record<Locale, string>> = {
+  es: { es: 'Español', en: 'Spanish' },
+  en: { es: 'Inglés', en: 'English' },
+  bilingual: { es: 'Bilingüe', en: 'Bilingual' },
+}
+---
+
+<section class="bg-warmth-50 py-16">
+  <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+    <h2 class="font-serif text-3xl sm:text-4xl text-wood-900 text-center">
+      {t(locale, 'nav.services')}
+    </h2>
+    {services.length === 0 ? (
+      <p class="mt-6 text-center text-wood-700">{/* PLACEHOLDER: no services seeded */}</p>
+    ) : (
+      <ul class="mt-8 grid gap-4 sm:grid-cols-2">
+        {services.map((s) => (
+          <li class="rounded-lg bg-surface p-6 shadow-sm border border-warmth-100">
+            <p class="font-serif text-xl text-wood-900">{s.data.name}</p>
+            <p class="mt-2 text-wood-700">
+              <span class="font-medium">{dayLabels[s.data.dayOfWeek][locale]}</span>
+              {' · '}
+              <time>{s.data.startTime}{s.data.endTime ? ` – ${s.data.endTime}` : ''}</time>
+            </p>
+            <p class="mt-1 text-sm text-wood-600">
+              {langLabels[s.data.language][locale]}
+            </p>
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+</section>

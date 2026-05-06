@@ -1,0 +1,21 @@
+---
+import { equivalentPath, otherLocale, t, type Locale } from '@/lib/i18n'
+
+export interface Props {
+  locale: Locale
+  path: string
+}
+
+const { locale, path } = Astro.props
+const target = otherLocale(locale)
+const targetHref = equivalentPath(path, target)
+---
+
+<a
+  href={targetHref}
+  class="inline-flex items-center justify-center min-h-touch min-w-touch px-3 py-2 rounded-md text-sm font-medium text-wood-700 hover:bg-warmth-100"
+  hreflang={target}
+  aria-label={t(locale, 'header.lang.switchTo')}
+>
+  {t(locale, 'header.lang.switchTo')}
+</a>

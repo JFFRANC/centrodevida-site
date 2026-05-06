@@ -1,0 +1,46 @@
+---
+import PageLayout from '@/layouts/PageLayout.astro'
+import ServiceTable from '@/components/services/ServiceTable.astro'
+import LiveStreamEmbed from '@/components/services/LiveStreamEmbed.astro'
+import NewVisitorGuide from '@/components/services/NewVisitorGuide.astro'
+import { buildJsonLd } from '@/lib/seo'
+import { getSiteInfo } from '@/lib/content'
+
+const site = getSiteInfo()
+const siteUrl = Astro.site?.toString() ?? 'http://localhost:4321'
+const churchJsonLd = buildJsonLd({
+  type: 'Church',
+  data: {
+    name: site.churchName,
+    url: siteUrl,
+    telephone: site.phone,
+    email: site.email,
+    address: {
+      streetAddress: site.address.streetLines.join(', '),
+      addressLocality: site.address.city,
+      addressRegion: site.address.region,
+      postalCode: site.address.postalCode,
+      addressCountry: site.address.country,
+    },
+    ...(site.geo ? { geo: site.geo } : {}),
+  },
+})
+---
+
+<PageLayout
+  title={`Servicios y Horarios — ${site.churchName}`}
+  description="Horarios completos de nuestros servicios semanales en Brenham, TX. Encuentra el día, hora e idioma de cada reunión, y qué esperar si nos visitas por primera vez."
+  locale="es"
+  path="/es/servicios"
+>
+  <script is:inline type="application/ld+json" slot="json-ld" set:html={JSON.stringify(churchJsonLd)}></script>
+
+  <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 pt-12 pb-4">
+    <h1 class="font-serif text-4xl sm:text-5xl text-wood-900">Servicios y horarios</h1>
+    <p class="mt-3 text-lg text-wood-700">Te esperamos esta semana — esto es lo que necesitas saber.</p>
+  </div>
+
+  <ServiceTable locale="es" />
+  <LiveStreamEmbed locale="es" />
+  <NewVisitorGuide locale="es" />
+</PageLayout>

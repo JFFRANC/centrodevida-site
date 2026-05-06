@@ -1,0 +1,91 @@
+---
+import { type Locale } from '@/lib/i18n'
+
+export interface Props {
+  currentPage: number
+  totalPages: number
+  /** Path prefix for paginated routes (e.g. "/es/sermones"). Page 1 lives at this base, page N lives at `${basePath}/N`. */
+  basePath: string
+  locale: Locale
+}
+
+const { currentPage, totalPages, basePath, locale } = Astro.props
+
+const prevLabel = locale === 'es' ? 'Anterior' : 'Previous'
+const nextLabel = locale === 'es' ? 'Siguiente' : 'Next'
+const pageLabel = locale === 'es' ? 'Página' : 'Page'
+const ofLabel = locale === 'es' ? 'de' : 'of'
+
+function pageHref(p: number): string {
+  return p === 1 ? basePath : `${basePath}/${p}`
+}
+
+// Compact page list: first, current ±1, last, with ellipses.
+function pageList(current: number, total: number): (number | 'ellipsis')[] {
+  if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1)
+  const set = new Set<number>([1, total, current - 1, current, current + 1])
+  const list = [...set].filter((n) => n >= 1 && n <= total).sort((a, b) => a - b)
+  const out: (number | 'ellipsis')[] = []
+  for (let i = 0; i < list.length; i++) {
+    out.push(list[i]!)
+    const next = list[i + 1]
+    if (next !== undefined && next > list[i]! + 1) out.push('ellipsis')
+  }
+  return out
+}
+
+const pages = pageList(currentPage, totalPages)
+---
+
+{totalPages > 1 && (
+  <nav aria-label={pageLabel} class="mt-10 flex items-center justify-center gap-1">
+    {currentPage > 1 ? (
+      <a
+        rel="prev"
+        href={pageHref(currentPage - 1)}
+        class="inline-flex items-center justify-center min-h-touch rounded-md text-wood-800 hover:bg-warmth-100 px-4 py-2 text-sm font-medium"
+      >
+        ← {prevLabel}
+      </a>
+    ) : (
+      <span class="inline-flex items-center justify-center min-h-touch text-wood-400 px-4 py-2 text-sm" aria-hidden="true">
+        ← {prevLabel}
+      </span>
+    )}
+
+    <ol class="flex items-center gap-1" aria-label={`${pageLabel} ${currentPage} ${ofLabel} ${totalPages}`}>
+      {pages.map((p) => p === 'ellipsis' ? (
+        <li class="px-2 text-wood-500" aria-hidden="true">…</li>
+      ) : (
+        <li>
+          <a
+            href={pageHref(p)}
+            aria-current={p === currentPage ? 'page' : undefined}
+            class:list={[
+              'inline-flex items-center justify-center min-h-touch min-w-touch rounded-md px-3 py-2 text-sm font-medium',
+              p === currentPage
+                ? 'bg-accent text-white'
+                : 'text-wood-800 hover:bg-warmth-100',
+            ]}
+          >
+            {p}
+          </a>
+        </li>
+      ))}
+    </ol>
+
+    {currentPage < totalPages ? (
+      <a
+        rel="next"
+        href={pageHref(currentPage + 1)}
+        class="inline-flex items-center justify-center min-h-touch rounded-md text-wood-800 hover:bg-warmth-100 px-4 py-2 text-sm font-medium"
+      >
+        {nextLabel} →
+      </a>
+    ) : (
+      <span class="inline-flex items-center justify-center min-h-touch text-wood-400 px-4 py-2 text-sm" aria-hidden="true">
+        {nextLabel} →
+      </span>
+    )}
+  </nav>
+)}

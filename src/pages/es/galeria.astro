@@ -1,0 +1,52 @@
+---
+import PageLayout from '@/layouts/PageLayout.astro'
+import PhotoGrid from '@/components/gallery/PhotoGrid.astro'
+import Lightbox from '@/components/gallery/Lightbox.tsx'
+import { getAlbumsSorted, getSiteInfo } from '@/lib/content'
+
+const site = getSiteInfo()
+const albums = await getAlbumsSorted()
+---
+
+<PageLayout
+  title={`Galería — ${site.churchName}`}
+  description="Fotografías de la vida de Centro de Vida en Brenham, Texas — bautismos, retiros, eventos especiales y momentos cotidianos de nuestra familia espiritual."
+  locale="es"
+  path="/es/galeria"
+>
+  <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 pt-12 pb-4">
+    <h1 class="font-serif text-4xl sm:text-5xl text-wood-900">Galería</h1>
+    <p class="mt-3 text-lg text-wood-700">
+      Momentos de la familia.
+    </p>
+  </div>
+
+  <section class="py-8">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-12">
+      {albums.length === 0 ? (
+        <p class="text-wood-700">
+          Próximamente publicaremos fotos de la vida de la iglesia.
+        </p>
+      ) : (
+        albums.map((album) => (
+          <section>
+            <h2 class="font-serif text-2xl text-wood-900">{album.data.title}</h2>
+            {album.data.description && (
+              <p class="mt-1 text-sm text-wood-700">{album.data.description}</p>
+            )}
+            <div class="mt-4">
+              <PhotoGrid album={album} />
+            </div>
+          </section>
+        ))
+      )}
+    </div>
+  </section>
+
+  <Lightbox
+    client:visible
+    closeLabel="Cerrar"
+    prevLabel="Foto anterior"
+    nextLabel="Foto siguiente"
+  />
+</PageLayout>

@@ -1,0 +1,95 @@
+---
+import { getServicesSorted } from '@/lib/content'
+import { t, type Locale } from '@/lib/i18n'
+
+export interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const services = await getServicesSorted(locale)
+
+type DayKey =
+  | 'sunday' | 'monday' | 'tuesday' | 'wednesday' | 'thursday' | 'friday' | 'saturday'
+type LangKey = 'es' | 'en' | 'bilingual'
+
+const dayLabels: Record<DayKey, Record<Locale, string>> = {
+  sunday: { es: 'Domingo', en: 'Sunday' },
+  monday: { es: 'Lunes', en: 'Monday' },
+  tuesday: { es: 'Martes', en: 'Tuesday' },
+  wednesday: { es: 'Miércoles', en: 'Wednesday' },
+  thursday: { es: 'Jueves', en: 'Thursday' },
+  friday: { es: 'Viernes', en: 'Friday' },
+  saturday: { es: 'Sábado', en: 'Saturday' },
+}
+
+const langLabels: Record<LangKey, Record<Locale, string>> = {
+  es: { es: 'Español', en: 'Spanish' },
+  en: { es: 'Inglés', en: 'English' },
+  bilingual: { es: 'Bilingüe', en: 'Bilingual' },
+}
+
+const headerLabels = {
+  es: { day: 'Día', time: 'Hora', name: 'Servicio', language: 'Idioma' },
+  en: { day: 'Day', time: 'Time', name: 'Service', language: 'Language' },
+}
+const h = headerLabels[locale]
+---
+
+<section class="py-12">
+  <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+    <h2 class="font-serif text-3xl text-wood-900">
+      {t(locale, 'nav.services')}
+    </h2>
+
+    {services.length === 0 ? (
+      <p class="mt-6 text-wood-700">
+        {/* PLACEHOLDER: no services seeded — add JSON entries under src/content/services/<lang>/ */}
+      </p>
+    ) : (
+      <>
+        {/* Card layout on mobile (no horizontal scroll), table layout on md+. */}
+        <ul class="mt-8 grid gap-4 sm:hidden">
+          {services.map((s) => (
+            <li class="rounded-lg bg-warmth-50 p-5 border border-warmth-100">
+              <p class="font-serif text-lg text-wood-900">{s.data.name}</p>
+              <p class="mt-1 text-wood-700">
+                <span class="font-medium">{dayLabels[s.data.dayOfWeek][locale]}</span>
+                {' · '}
+                <time>{s.data.startTime}{s.data.endTime ? ` – ${s.data.endTime}` : ''}</time>
+              </p>
+              <p class="mt-1 text-sm text-wood-600">{langLabels[s.data.language][locale]}</p>
+              {s.data.description && <p class="mt-2 text-sm text-wood-700">{s.data.description}</p>}
+            </li>
+          ))}
+        </ul>
+
+        <table class="hidden sm:table mt-8 w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b-2 border-warmth-200">
+              <th scope="col" class="py-3 px-2 font-serif text-wood-900">{h.day}</th>
+              <th scope="col" class="py-3 px-2 font-serif text-wood-900">{h.time}</th>
+              <th scope="col" class="py-3 px-2 font-serif text-wood-900">{h.name}</th>
+              <th scope="col" class="py-3 px-2 font-serif text-wood-900">{h.language}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {services.map((s) => (
+              <tr class="border-b border-warmth-100">
+                <td class="py-4 px-2 text-wood-800">{dayLabels[s.data.dayOfWeek][locale]}</td>
+                <td class="py-4 px-2 text-wood-800">
+                  <time>{s.data.startTime}{s.data.endTime ? ` – ${s.data.endTime}` : ''}</time>
+                </td>
+                <td class="py-4 px-2 text-wood-800">
+                  <div class="font-medium">{s.data.name}</div>
+                  {s.data.description && <div class="text-sm text-wood-600 mt-1">{s.data.description}</div>}
+                </td>
+                <td class="py-4 px-2 text-wood-700 text-sm">{langLabels[s.data.language][locale]}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </>
+    )}
+  </div>
+</section>

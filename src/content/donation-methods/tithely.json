@@ -1,0 +1,9 @@
+{
+  "id": "tithely",
+  "kind": "web-flow",
+  "name": "[PLACEHOLDER] Tithe.ly",
+  "iconKey": "tithely",
+  "url": "https://example.invalid/tithely/centrodevida",
+  "acceptedCategories": ["tithe", "general", "missions", "special"],
+  "order": 1
+}

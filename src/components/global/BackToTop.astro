@@ -1,0 +1,20 @@
+---
+import { t, type Locale } from '@/lib/i18n'
+
+export interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+---
+
+<a
+  href="#main"
+  class="fixed bottom-4 left-4 z-30 hidden sm:inline-flex items-center justify-center min-h-touch min-w-touch rounded-full bg-warmth-100 text-wood-800 shadow-lg hover:bg-warmth-200"
+  aria-label={t(locale, 'backToTop.label')}
+  style="width: 44px; height: 44px;"
+>
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+    <polyline points="18 15 12 9 6 15"></polyline>
+  </svg>
+</a>

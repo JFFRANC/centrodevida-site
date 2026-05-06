@@ -1,0 +1,46 @@
+---
+import { routeMap, t, type Locale } from '@/lib/i18n'
+import { getSiteInfo } from '@/lib/content'
+
+export interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const site = getSiteInfo()
+
+// PLACEHOLDER: replace with the church's hero photography once delivered.
+const heroSrc = 'https://picsum.photos/1600/900?grayscale=0'
+const heroAlt =
+  locale === 'es'
+    ? '[PLACEHOLDER] Foto de la congregación reunida un domingo por la mañana'
+    : '[PLACEHOLDER] Photo of the congregation gathered on a Sunday morning'
+---
+
+<section class="relative h-[80vh] min-h-[500px] overflow-hidden bg-wood-900">
+  <img
+    src={heroSrc}
+    alt={heroAlt}
+    loading="eager"
+    fetchpriority="high"
+    class="absolute inset-0 w-full h-full object-cover opacity-70"
+  />
+  <div class="absolute inset-0 bg-gradient-to-b from-wood-900/40 via-wood-900/20 to-wood-900/70"></div>
+
+  <div class="relative z-10 mx-auto max-w-4xl h-full px-4 sm:px-6 lg:px-8 flex flex-col justify-end pb-16 sm:pb-24">
+    <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-surface drop-shadow-lg">
+      {site.churchName}
+    </h1>
+    <p class="mt-4 text-lg sm:text-xl text-warmth-50 max-w-2xl drop-shadow">
+      {site.tagline[locale]}
+    </p>
+    <div class="mt-8">
+      <a
+        href={routeMap[locale].services}
+        class="inline-flex items-center justify-center min-h-touch min-w-touch rounded-md bg-accent px-6 py-3 text-base font-medium text-white hover:bg-accent-hover shadow-lg transition-colors"
+      >
+        {t(locale, 'header.cta.visit')}
+      </a>
+    </div>
+  </div>
+</section>

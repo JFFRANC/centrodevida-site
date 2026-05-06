@@ -1,0 +1,77 @@
+---
+import { routeMap, t, type Locale, type RouteKey } from '@/lib/i18n'
+import { getRouteKeyForPath } from '@/i18n/routes'
+import LanguageSwitcher from './LanguageSwitcher.astro'
+import MobileMenu from './MobileMenu.tsx'
+
+export interface Props {
+  locale: Locale
+  path: string
+}
+
+const { locale, path } = Astro.props
+
+const navItems: { key: RouteKey; label: string; href: string }[] = (
+  ['home', 'about', 'pastors', 'services', 'sermons', 'ministries', 'events', 'gallery', 'giving', 'contact'] as const
+).map((key) => ({
+  key,
+  label: t(locale, `nav.${key}` as const),
+  href: routeMap[locale][key],
+}))
+
+const activeKey = getRouteKeyForPath(path, locale)
+---
+
+<header
+  class="sticky top-0 z-40 bg-surface/80 backdrop-blur supports-[backdrop-filter]:bg-surface/60 border-b border-warmth-100 shadow-sm"
+>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="flex h-16 items-center justify-between gap-4">
+      <a
+        href={routeMap[locale].home}
+        class="flex items-center gap-2 font-serif text-xl text-wood-800 min-h-touch"
+        aria-label={t(locale, 'nav.home')}
+      >
+        <img src="/favicon.svg" alt="" width="32" height="32" />
+        <span class="hidden sm:inline">Centro de Vida</span>
+      </a>
+
+      <nav aria-label="Main" class="hidden lg:flex items-center gap-6">
+        {navItems.map((item) => (
+          <a
+            href={item.href}
+            class:list={[
+              'text-sm min-h-touch flex items-center px-1 border-b-2 transition-colors',
+              item.key === activeKey
+                ? 'border-accent text-wood-900 font-medium'
+                : 'border-transparent text-wood-700 hover:text-wood-900 hover:border-warmth-300',
+            ]}
+            aria-current={item.key === activeKey ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        ))}
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <LanguageSwitcher {locale} {path} />
+        <a
+          href={routeMap[locale].giving}
+          class="hidden sm:inline-flex items-center justify-center min-h-touch min-w-touch rounded-md bg-accent px-4 py-2 text-sm font-medium text-white hover:bg-accent-hover transition-colors"
+        >
+          {t(locale, 'header.cta.donate')}
+        </a>
+        <MobileMenu
+          client:load
+          locale={locale}
+          activeKey={activeKey}
+          items={navItems}
+          openLabel={t(locale, 'header.menu.open')}
+          closeLabel={t(locale, 'header.menu.close')}
+          donateLabel={t(locale, 'header.cta.donate')}
+          donateHref={routeMap[locale].giving}
+        />
+      </div>
+    </div>
+  </div>
+</header>

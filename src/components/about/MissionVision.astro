@@ -1,0 +1,37 @@
+---
+import { render } from 'astro:content'
+import { getPageBlock } from '@/lib/content'
+import type { Locale } from '@/lib/i18n'
+
+export interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const mission = await getPageBlock(locale, 'about.mission')
+const vision = await getPageBlock(locale, 'about.vision')
+const MissionContent = mission ? (await render(mission)).Content : null
+const VisionContent = vision ? (await render(vision)).Content : null
+
+const missionLabel = locale === 'es' ? 'Misión' : 'Mission'
+const visionLabel = locale === 'es' ? 'Visión' : 'Vision'
+---
+
+<section class="bg-warmth-50 py-16">
+  <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 grid gap-8 md:grid-cols-2">
+    <article class="rounded-lg bg-surface border border-warmth-100 p-8">
+      <p class="text-xs font-medium uppercase tracking-wider text-accent">{missionLabel}</p>
+      <h2 class="mt-2 font-serif text-2xl text-wood-900">{mission?.data.title ?? missionLabel}</h2>
+      <div class="prose mt-4 max-w-none text-wood-800">
+        {MissionContent ? <MissionContent /> : <p>{/* PLACEHOLDER: about.mission page-block missing */}</p>}
+      </div>
+    </article>
+    <article class="rounded-lg bg-wood-800 text-warmth-50 p-8">
+      <p class="text-xs font-medium uppercase tracking-wider text-warmth-200">{visionLabel}</p>
+      <h2 class="mt-2 font-serif text-2xl">{vision?.data.title ?? visionLabel}</h2>
+      <div class="prose prose-invert mt-4 max-w-none">
+        {VisionContent ? <VisionContent /> : <p>{/* PLACEHOLDER: about.vision page-block missing */}</p>}
+      </div>
+    </article>
+  </div>
+</section>

@@ -1,0 +1,63 @@
+---
+import LazyEmbed from '@/components/global/LazyEmbed.astro'
+import { getSiteInfo } from '@/lib/content'
+import type { Locale } from '@/lib/i18n'
+
+export interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const site = getSiteInfo()
+
+const fullAddress = [
+  ...site.address.streetLines,
+  `${site.address.city}, ${site.address.region} ${site.address.postalCode}`,
+  site.address.country,
+].join(', ')
+
+// Google Maps "place" embed via search query — no API key needed.
+const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(fullAddress)}&output=embed`
+
+const title =
+  locale === 'es'
+    ? `Mapa de la ubicación de ${site.churchName}`
+    : `Map of the location of ${site.churchName}`
+const fallbackLink =
+  locale === 'es' ? 'Abrir en Google Maps' : 'Open in Google Maps'
+const directLink = `https://www.google.com/maps?q=${encodeURIComponent(fullAddress)}`
+---
+
+<section class="bg-warmth-50 py-12">
+  <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+    <h2 class="font-serif text-2xl text-wood-900">
+      {locale === 'es' ? 'Cómo llegar' : 'How to find us'}
+    </h2>
+    <address class="mt-3 not-italic text-wood-700">
+      {site.address.streetLines.map((line) => <div>{line}</div>)}
+      <div>{site.address.city}, {site.address.region} {site.address.postalCode}</div>
+    </address>
+
+    <div class="mt-4">
+      <LazyEmbed
+        src={mapSrc}
+        alt={title}
+        kind="map"
+        locale={locale}
+        title={title}
+        aspect="aspect-[4/3]"
+      />
+    </div>
+
+    <p class="mt-3 text-sm">
+      <a
+        href={directLink}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-accent hover:text-accent-hover hover:underline"
+      >
+        {fallbackLink} →
+      </a>
+    </p>
+  </div>
+</section>

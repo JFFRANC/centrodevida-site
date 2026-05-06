@@ -1,0 +1,48 @@
+---
+import type { CollectionEntry } from 'astro:content'
+import EventCard from './EventCard.astro'
+import type { Locale } from '@/lib/i18n'
+
+export interface Props {
+  events: CollectionEntry<'events'>[]
+  locale: Locale
+}
+
+const { events, locale } = Astro.props
+
+// Group events by year-month for visual section headers.
+const monthFmt = new Intl.DateTimeFormat(locale === 'es' ? 'es-US' : 'en-US', {
+  month: 'long',
+  year: 'numeric',
+})
+
+const groups = new Map<string, CollectionEntry<'events'>[]>()
+for (const ev of events) {
+  const key = monthFmt.format(ev.data.startsAt)
+  if (!groups.has(key)) groups.set(key, [])
+  groups.get(key)!.push(ev)
+}
+---
+
+{events.length === 0 ? (
+  <p class="text-wood-700">
+    {locale === 'es' ? 'Próximamente publicaremos eventos.' : 'Upcoming events will appear here soon.'}
+  </p>
+) : (
+  <div class="space-y-12">
+    {[...groups.entries()].map(([month, items]) => (
+      <section>
+        <h3 class="font-serif text-xl text-wood-700 capitalize border-b border-warmth-200 pb-2">
+          {month}
+        </h3>
+        <ul class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {items.map((entry) => (
+            <li>
+              <EventCard entry={entry} locale={locale} />
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+)}

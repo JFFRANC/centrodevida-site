@@ -1,0 +1,50 @@
+---
+import PageLayout from '@/layouts/PageLayout.astro'
+import HistoryTimeline from '@/components/about/HistoryTimeline.astro'
+import MissionVision from '@/components/about/MissionVision.astro'
+import ValueCard from '@/components/about/ValueCard.astro'
+import FaithStatementAccordion from '@/components/about/FaithStatementAccordion.astro'
+import { getSiteInfo } from '@/lib/content'
+
+const site = getSiteInfo()
+
+// PLACEHOLDER: 3–7 valores fundamentales — el cliente confirmará la lista final.
+const values = [
+  { title: 'Cristo en el centro', desc: 'Toda decisión, ministerio y conversación parte de Jesús — no de nuestra preferencia.' },
+  { title: 'Familia abierta', desc: 'No hay anillos exteriores; quien entra es de la familia desde el primer domingo.' },
+  { title: 'Servicio cercano', desc: 'Servimos a Brenham con manos, no solo con palabras — empezando por nuestros vecinos.' },
+  { title: 'Generosidad alegre', desc: 'Damos porque hemos recibido. Sin presión, con gozo.' },
+]
+---
+
+<PageLayout
+  title={`Nosotros — ${site.churchName}`}
+  description="Conoce la historia, misión, visión y valores de Centro de Vida en Brenham, Texas. Una iglesia cristiana que quiere ser una familia abierta para tu vecindario."
+  locale="es"
+  path="/es/nosotros"
+>
+  <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 pt-12 pb-4">
+    <h1 class="font-serif text-4xl sm:text-5xl text-wood-900">Nosotros</h1>
+    <p class="mt-3 text-lg text-wood-700">
+      Quiénes somos, qué nos mueve y en qué creemos.
+    </p>
+  </div>
+
+  <HistoryTimeline locale="es" />
+  <MissionVision locale="es" />
+
+  <section class="py-16">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <h2 class="font-serif text-3xl text-wood-900 text-center">Nuestros valores</h2>
+      <ul class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {values.map((v) => (
+          <li>
+            <ValueCard initial={v.title.charAt(0)} title={v.title} description={v.desc} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <FaithStatementAccordion locale="es" />
+</PageLayout>

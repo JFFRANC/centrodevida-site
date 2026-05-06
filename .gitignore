@@ -1,0 +1,38 @@
+# Build output
+dist/
+.astro/
+
+# Dependencies
+node_modules/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Test artifacts
+coverage/
+test-results/
+playwright-report/
+.lighthouseci/
+
+# IDE / OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Cloudflare Pages local dev
+.wrangler/
+
+# Generated handoff report (regenerate with `pnpm placeholders`)
+placeholder-report.md
+
+# Per-machine Claude Code permissions — never share with the team
+.claude/settings.local.json

@@ -1,0 +1,39 @@
+---
+import { getActiveMinistries } from '@/lib/content'
+import { routeMap, t, type Locale } from '@/lib/i18n'
+
+export interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const all = await getActiveMinistries(locale)
+const top = all.slice(0, 4)
+---
+
+<section class="py-16">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <h2 class="font-serif text-3xl sm:text-4xl text-wood-900 text-center">
+      {t(locale, 'nav.ministries')}
+    </h2>
+    {top.length === 0 ? (
+      <p class="mt-6 text-center text-wood-700">{/* PLACEHOLDER: no ministries seeded */}</p>
+    ) : (
+      <ul class="mt-10 grid gap-6 grid-cols-2 lg:grid-cols-4">
+        {top.map((m) => (
+          <li>
+            <a
+              href={routeMap[locale].ministries}
+              class="group block text-center rounded-lg p-6 hover:bg-warmth-50 transition-colors min-h-touch"
+            >
+              <div class="mx-auto w-16 h-16 rounded-full bg-warmth-100 group-hover:bg-warmth-200 flex items-center justify-center" aria-hidden="true">
+                <span class="font-serif text-2xl text-wood-800">{m.data.name.charAt(0)}</span>
+              </div>
+              <p class="mt-4 font-medium text-wood-900">{m.data.name}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+</section>

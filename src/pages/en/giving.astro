@@ -1,0 +1,71 @@
+---
+import { render } from 'astro:content'
+import PageLayout from '@/layouts/PageLayout.astro'
+import DonationCard from '@/components/donations/DonationCard.astro'
+import CategoryLegend from '@/components/donations/CategoryLegend.astro'
+import {
+  getDonationMethodsSorted,
+  getPageBlock,
+  getSiteInfo,
+} from '@/lib/content'
+
+const site = getSiteInfo()
+const methods = await getDonationMethodsSorted()
+const intro = await getPageBlock('en', 'donations.intro')
+const transparency = await getPageBlock('en', 'donations.transparency')
+const IntroContent = intro ? (await render(intro)).Content : null
+const TransparencyContent = transparency ? (await render(transparency)).Content : null
+---
+
+<PageLayout
+  title={`Giving — ${site.churchName}`}
+  description="Give online to sustain the teaching, ministries, and missions of Centro de Vida in Brenham, TX. Methods available: card, Zelle, PayPal, and more."
+  locale="en"
+  path="/en/giving"
+>
+  <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 pt-12 pb-4">
+    <h1 class="font-serif text-4xl sm:text-5xl text-wood-900">Giving</h1>
+    {IntroContent && (
+      <div class="prose mt-4 text-lg text-wood-700">
+        <IntroContent />
+      </div>
+    )}
+  </div>
+
+  <section class="py-8">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <CategoryLegend locale="en" />
+    </div>
+  </section>
+
+  <section class="py-8">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <h2 class="font-serif text-2xl text-wood-900">Available methods</h2>
+      {methods.length === 0 ? (
+        <p class="mt-6 text-wood-700">
+          {/* PLACEHOLDER: no methods in src/content/donation-methods/ yet */}
+          Online giving methods will appear here soon.
+        </p>
+      ) : (
+        <ul class="mt-6 grid gap-6 sm:grid-cols-2">
+          {methods.map((entry) => (
+            <li>
+              <DonationCard entry={entry} locale="en" />
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </section>
+
+  {TransparencyContent && (
+    <section class="bg-warmth-50 py-12">
+      <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+        <h2 class="font-serif text-2xl text-wood-900">{transparency!.data.title ?? 'Transparency'}</h2>
+        <div class="prose mt-4 text-wood-700">
+          <TransparencyContent />
+        </div>
+      </div>
+    </section>
+  )}
+</PageLayout>

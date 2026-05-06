@@ -1,0 +1,23 @@
+---
+// Root locale-aware redirect. Astro's i18n with prefixDefaultLocale also
+// generates a redirect at this path during build — this file ensures the
+// dev server has an explicit route, and that the no-JS fallback works
+// (Astro's auto-redirect already uses meta-refresh, which is JS-independent).
+const defaultLocale = (import.meta.env.PUBLIC_DEFAULT_LOCALE as 'es' | 'en') || 'es'
+const target = `/${defaultLocale}/`
+---
+
+<!doctype html>
+<html lang={defaultLocale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content={`0;url=${target}`} />
+    <link rel="canonical" href={target} />
+    <title>Centro de Vida</title>
+  </head>
+  <body>
+    <p>
+      <a href={target}>Centro de Vida →</a>
+    </p>
+  </body>
+</html>

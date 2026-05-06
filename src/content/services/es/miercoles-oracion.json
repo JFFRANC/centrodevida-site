@@ -1,0 +1,10 @@
+{
+  "id": "wednesday-prayer",
+  "dayOfWeek": "wednesday",
+  "startTime": "19:00",
+  "endTime": "20:30",
+  "name": "[PLACEHOLDER] Reunión de oración",
+  "language": "bilingual",
+  "description": "[PLACEHOLDER] Reunión semanal de oración y comunión.",
+  "order": 2
+}
